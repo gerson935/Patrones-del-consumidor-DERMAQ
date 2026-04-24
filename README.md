@@ -1,0 +1,1 @@
+# Patrones-del-consumidor-DERMAQ
