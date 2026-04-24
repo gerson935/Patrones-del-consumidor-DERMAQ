@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis Contextual: Mercado Dermocosmético Lima 2019-2024</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B2A4A;
+  --navy-light: #2C3E6B;
+  --slate: #475569;
+  --slate-light: #64748B;
+  --sand: #F8F6F1;
+  --sand-dark: #EDE9E0;
+  --white: #FFFFFF;
+  --accent: #2563EB;
+  --accent-light: #DBEAFE;
+  --success: #059669;
+  --success-light: #D1FAE5;
+  --warning: #D97706;
+  --warning-light: #FEF3C7;
+  --danger: #DC2626;
+  --danger-light: #FEE2E2;
+  --purple: #7C3AED;
+  --purple-light: #EDE9FE;
+  --teal: #0D9488;
+  --teal-light: #CCFBF1;
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy: #C9D6E8;
+    --navy-light: #94A3C4;
+    --slate: #94A3B8;
+    --slate-light: #CBD5E1;
+    --sand: #1E1E1C;
+    --sand-dark: #2A2A27;
+    --white: #2C2C2A;
+    --accent: #60A5FA;
+    --accent-light: #1E3A5F;
+    --success: #34D399;
+    --success-light: #064E3B;
+    --warning: #FBBF24;
+    --warning-light: #78350F;
+    --danger: #F87171;
+    --danger-light: #7F1D1D;
+    --purple: #A78BFA;
+    --purple-light: #3B2768;
+    --teal: #2DD4BF;
+    --teal-light: #134E4A;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); background: var(--sand); color: var(--navy); line-height: 1.7; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+header {
+  background: var(--navy);
+  color: var(--sand);
+  padding: 48px 0 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) { header { background: #1a1a18; } }
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--teal), var(--purple));
+}
+header h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+header .subtitle {
+  font-size: 15px;
+  opacity: 0.75;
+  font-weight: 400;
+  max-width: 650px;
+  margin: 0 auto;
+}
+header .meta {
+  margin-top: 16px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+nav.category-nav {
+  background: var(--white);
+  border-bottom: 0.5px solid var(--sand-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav.category-nav .container {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+nav.category-nav button {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 16px 24px;
+  border: none;
+  background: none;
+  color: var(--slate);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+nav.category-nav button:hover { color: var(--navy); }
+nav.category-nav button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.category-section { display: none; padding: 40px 0 60px; }
+.category-section.active { display: block; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+.section-subtitle {
+  font-size: 14px;
+  color: var(--slate);
+  margin-bottom: 32px;
+}
+
+.subsection {
+  margin-bottom: 40px;
+}
+.subsection-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sand-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subsection-title .icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--white);
+  border: 0.5px solid var(--sand-dark);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.stat-card .label {
+  font-size: 12px;
+  color: var(--slate);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.stat-card .value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+}
+.stat-card .note {
+  font-size: 12px;
+  color: var(--slate-light);
+  margin-top: 4px;
+}
+
+.trend-card {
+  background: var(--white);
+  border: 0.5px solid var(--sand-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 12px;
+}
+.trend-card .trend-number {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.trend-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+.trend-card p {
+  font-size: 14px;
+  color: var(--slate);
+  line-height: 1.6;
+}
+.trend-card .evidence {
+  font-size: 12px;
+  color: var(--slate-light);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--sand-dark);
+  font-style: italic;
+}
+
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.pattern-card {
+  background: var(--white);
+  border: 0.5px solid var(--sand-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  border-left: 3px solid var(--accent);
+}
+.pattern-card .segment {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.pattern-card .behavior {
+  font-size: 14px;
+  color: var(--navy);
+  font-weight: 500;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.pattern-card .reason {
+  font-size: 13px;
+  color: var(--slate);
+  line-height: 1.5;
+}
+.pattern-card .sources {
+  font-size: 11px;
+  color: var(--slate-light);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--sand-dark);
+}
+
+.factor-item {
+  background: var(--white);
+  border: 0.5px solid var(--sand-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 12px;
+}
+.factor-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.factor-rank {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 28px;
+}
+.factor-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  flex: 1;
+}
+.factor-level {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.level-decisiva { background: var(--danger-light); color: var(--danger); }
+.level-alta { background: var(--warning-light); color: var(--warning); }
+.level-media-alta { background: var(--accent-light); color: var(--accent); }
+.level-media { background: var(--sand-dark); color: var(--slate); }
+.factor-evidence {
+  font-size: 13px;
+  color: var(--slate);
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+.factor-mechanism {
+  font-size: 13px;
+  color: var(--navy);
+  background: var(--sand);
+  padding: 12px;
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.factor-mechanism strong {
+  color: var(--accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.text-block {
+  font-size: 14px;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.text-block strong { color: var(--navy); }
+
+.ref {
+  font-size: 11px;
+  color: var(--slate-light);
+  font-style: italic;
+}
+
+.bib-section {
+  background: var(--white);
+  border: 0.5px solid var(--sand-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-top: 20px;
+}
+.bib-section h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.bib-section ol {
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--slate);
+  line-height: 1.8;
+}
+
+.divider {
+  height: 1px;
+  background: var(--sand-dark);
+  margin: 32px 0;
+}
+
+.highlight-box {
+  background: var(--accent-light);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+footer {
+  text-align: center;
+  padding: 32px 0;
+  font-size: 12px;
+  color: var(--slate-light);
+  border-top: 0.5px solid var(--sand-dark);
+}
+
+@media print {
+  nav.category-nav { display: none; }
+  .category-section { display: block !important; page-break-before: always; }
+  header::after { display: none; }
+}
+@media (max-width: 768px) {
+  header h1 { font-size: 24px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .pattern-grid { grid-template-columns: 1fr; }
+  nav.category-nav button { padding: 12px 16px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Análisis contextual: mercado dermocosmético Lima</h1>
+    <p class="subtitle">Skin care, sun care y dermocosmética en el mercado peruano. Período 2019-2024. Factores contextuales, patrones de comportamiento y factores de elección.</p>
+    <p class="meta">Fuentes: Euromonitor International (Mayo 2025) · COPECOH-CCL (2024) · ICEX (2024) · DIGEMID</p>
+  </div>
+</header>
+
+<nav class="category-nav">
+  <div class="container">
+    <button class="active" onclick="showCat('skincare',this)">Skin care</button>
+    <button onclick="showCat('suncare',this)">Sun care</button>
+    <button onclick="showCat('dermo',this)">Dermocosmética</button>
+    <button onclick="showCat('biblio',this)">Bibliografía</button>
+  </div>
+</nav>
+
+<!-- ===================== SKIN CARE ===================== -->
+<div id="skincare" class="category-section active">
+<div class="container">
+  <h2 class="section-title">Categoría 1: Skin care</h2>
+  <p class="section-subtitle">PEN 1,693.5M (2024) · +7.2% vs 2023 · CAGR 2019-24: +6.9%</p>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="label">Tamaño 2024</div><div class="value">S/ 1,694M</div><div class="note">+39.6% acumulado vs 2019</div></div>
+    <div class="stat-card"><div class="label">Premium skin care</div><div class="value">S/ 256M</div><div class="note">CAGR +22.8% (2019-24)</div></div>
+    <div class="stat-card"><div class="label">Premium anti-agers</div><div class="value">+241%</div><div class="note">De S/ 30M a S/ 103M (2019-24)</div></div>
+    <div class="stat-card"><div class="label">Gasto per cápita</div><div class="value">S/ 828</div><div class="note">US$ 218/año · COPECOH 2024</div></div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--accent-light);color:var(--accent);">A</span> Tendencias de consumo</div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 1</div>
+      <h4>Premiumización acelerada del facial care</h4>
+      <p>Premium anti-agers creció con CAGR de +27.8% (2019-24), acumulando +240.7% en 5 años. Mass anti-agers creció solo +7.1% CAGR. El diferencial de 20.7 pp señala una migración estructural de mass a premium.</p>
+      <div class="evidence">Euromonitor, Skin Care in Peru, Table 2 — % Value Growth 2019-2024</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 2</div>
+      <h4>Skincare como extensión de salud y bienestar</h4>
+      <p>La salud de la piel es vista como reflejo de salud general. Hombres y mujeres prestan mayor atención a rutinas. Tratamiento facial fue la categoría líder de crecimiento (+32% en 2023 según ICEX). Los dermocosméticos crecieron 100% vs años anteriores.</p>
+      <div class="evidence">Euromonitor, Skin Care 2024 Developments; COPECOH-CCL feb 2024; ICEX Estudio Mercado Cosmética Perú 2024</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 3</div>
+      <h4>Consumidor investigador de ingredientes</h4>
+      <p>Los consumidores revisan etiquetas e investigan ingredientes antes de comprar. 450 nuevos productos ingresaron al mercado solo en el primer semestre de 2024 (+4% vs año anterior). En 2023, 92 nuevas empresas extranjeras ingresaron al mercado.</p>
+      <div class="evidence">COPECOH-CCL 2024; Infobae Perú sept 2024; ICEX 2024: 75% de productos son importados</div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--success-light);color:var(--success);">B</span> Factores económicos</div>
+    <div class="text-block">
+      <strong>Recesión y recuperación:</strong> La recesión iniciada a mediados de 2023 y extendida al primer semestre de 2024 moderó el crecimiento anticipado. La recuperación económica del segundo semestre reactivó la disposición a invertir en skincare. <span class="ref">(Euromonitor, Skin Care 2024 Developments)</span>
+    </div>
+    <div class="text-block">
+      <strong>Importaciones dominan:</strong> El 75% de los productos cosméticos en el mercado peruano son importados. Solo en 2023, ingresaron 92 nuevas empresas extranjeras (China, España, Corea del Sur, EE.UU., Brasil como principales orígenes). <span class="ref">(ICEX 2024; COPECOH-CCL 2024)</span>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--warning-light);color:var(--warning);">C</span> Factores regulatorios</div>
+    <div class="text-block">
+      <strong>NSO vigente:</strong> DIGEMID exige Notificación Sanitaria Obligatoria (NSO) para comercialización de cosméticos. En 2024 se emitieron alertas contra cosméticos sin NSO vendidos online. <strong>Decisión CAN N° 944 (junio 2025):</strong> Modifica regulación de etiquetado de cosméticos en la Comunidad Andina, aplicable desde diciembre 2025. Sin cambios regulatorios disruptivos en 2019-2024. <span class="ref">(DIGEMID Alerta N° 65-2024; CAN Gaceta Oficial junio 2025)</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--purple-light);color:var(--purple);">P</span> Patrones de comportamiento</div>
+    <div class="pattern-grid">
+      <div class="pattern-card">
+        <div class="segment">Transversal NSE · ambos géneros</div>
+        <div class="behavior">Integran skincare como parte de su rutina de bienestar general</div>
+        <div class="reason">La salud de la piel se percibe como reflejo de salud total. El gasto per cápita ascendió a S/ 828/año, reflejando mayor inversión en la categoría.</div>
+        <div class="sources">Euromonitor Skin Care 2024; COPECOH-CCL feb 2024</div>
+      </div>
+      <div class="pattern-card">
+        <div class="segment">NSE A/B · skin care premium</div>
+        <div class="behavior">Buscan asesoría especializada de dermatólogos y expertos para rutinas personalizadas</div>
+        <div class="reason">Valoran marcas globales reconocidas, eficacia validada, y son influenciados por recomendaciones de influencers peruanos e internacionales.</div>
+        <div class="sources">Euromonitor Premium BPC 2024; COPECOH 2024</div>
+      </div>
+      <div class="pattern-card">
+        <div class="segment">NSE B/C/D · venta directa</div>
+        <div class="behavior">Compran skincare a través de consultoras de belleza</div>
+        <div class="reason">El canal ofrece asesoría personalizada y fue el más dinámico en 2024. Unique SA 10.6%, Natura 7.6%, Cetco 7.1% de share operan por esta vía.</div>
+        <div class="sources">Euromonitor Skin Care 2024; Table 3</div>
+      </div>
+      <div class="pattern-card">
+        <div class="segment">Compradores online de premium</div>
+        <div class="behavior">Compran online solo cuando ya decidieron marca y producto</div>
+        <div class="reason">E-commerce crece en skincare pero está impulsado por consumidores con decisión previa, atraídos por descuentos en campañas Cyber y WOW, no por exploración.</div>
+        <div class="sources">Euromonitor Skin Care 2024 Developments</div>
+      </div>
+      <div class="pattern-card">
+        <div class="segment">Transversal · body care masivo</div>
+        <div class="behavior">Usan body care con versatilidad multi-propósito (cuerpo, manos, rostro)</div>
+        <div class="reason">Mass general-purpose body care es la subcategoría más grande. Creció +9.9% en 2024 por su versatilidad, apelando a ambos géneros y todos los grupos etarios.</div>
+        <div class="sources">Euromonitor Skin Care 2024; Table 2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--teal-light);color:var(--teal);">F</span> Factores de elección</div>
+    
+    <div class="factor-item">
+      <div class="factor-header">
+        <span class="factor-rank">1</span>
+        <span class="factor-name">Marca / Prestigio de marca</span>
+        <span class="factor-level level-alta">Alta</span>
+      </div>
+      <div class="factor-evidence">Beiersdorf SAC lidera (13.4%) por confianza en Nivea y Eucerin. L'Oréal pasó de 6.3% a 13.1% (2020-24) impulsada por La Roche-Posay. <span class="ref">(Euromonitor Table 3)</span></div>
+      <div class="factor-mechanism"><strong>Mecanismo:</strong> Los consumidores premium evalúan precio en relación a reputación. La familiaridad reduce incertidumbre en una categoría donde los resultados tardan en manifestarse.</div>
+    </div>
+
+    <div class="factor-item">
+      <div class="factor-header">
+        <span class="factor-rank">2</span>
+        <span class="factor-name">Recomendación (dermatólogo / influencer / consultora)</span>
+        <span class="factor-level level-alta">Alta</span>
+      </div>
+      <div class="factor-evidence">ISDIN creció de 0.3% a 1.4% (2020-24) distribuyendo solo en farmacias y clínicas de piel. La Roche-Posay domina 66.1% del premium skin care con credibilidad dermatológica. <span class="ref">(Euromonitor Tables 3, 9)</span></div>
+      <div class="factor-mechanism"><strong>Mecanismo:</strong> La recomendación médica valida la inversión premium. Los influencers generan awareness; el dermatólogo actúa como validador final de eficacia.</div>
+    </div>
+
+    <div class="factor-item">
+      <div class="factor-header">
+        <span class="factor-rank">3</span>
+        <span class="factor-name">Disponibilidad / Canal con asesoría</span>
+        <span class="factor-level level-alta">Alta</span>
+      </div>
+      <div class="factor-evidence">Venta directa lidera y mejoró share en 2024. Farmacias fueron el canal más dinámico. E-commerce crece pero sigue modesto. <span class="ref">(Euromonitor Skin Care 2024)</span></div>
+      <div class="factor-mechanism"><strong>Mecanismo:</strong> El consumidor peruano prefiere canales con orientación personalizada. Las consultoras y farmacéuticos actúan como prescriptores informales.</div>
+    </div>
+
+    <div class="factor-item">
+      <div class="factor-header">
+        <span class="factor-rank">4</span>
+        <span class="factor-name">Ingredientes / Formulación</span>
+        <span class="factor-level level-media-alta">Media-alta</span>
+      </div>
+      <div class="factor-evidence">Los consumidores revisan etiquetas e investigan ingredientes. Los dermocosméticos (con mayor evidencia médica) crecieron 100% vs años anteriores. <span class="ref">(COPECOH-CCL feb 2024)</span></div>
+      <div class="factor-mechanism"><strong>Mecanismo:</strong> Las redes sociales han democratizado el conocimiento de activos (niacinamida, ácido hialurónico, vitamina C). Los consumidores los asocian con resultados verificables.</div>
+    </div>
+
+    <div class="factor-item">
+      <div class="factor-header">
+        <span class="factor-rank">5</span>
+        <span class="factor-name">Precio / Relación calidad-precio</span>
+        <span class="factor-level level-media">Media</span>
+      </div>
+      <div class="factor-evidence">Pese a la recesión, premium skin care creció +22.8% CAGR — el precio no es decisivo en el segmento alto. El consumidor busca maximizar beneficios sin escatimar precio. <span class="ref">(Euromonitor Premium BPC Table 2; COPECOH-CCL 2024)</span></div>
+      <div class="factor-mechanism"><strong>Mecanismo:</strong> En premium, el precio actúa como señal de calidad (efecto Veblen). En mass, es más determinante pero la versatilidad del producto compensa.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== SUN CARE ===================== -->
+<div id="suncare" class="category-section">
+<div class="container">
+  <h2 class="section-title">Categoría 2: Sun care</h2>
+  <p class="section-subtitle">PEN 344.8M (2024) · +9.3% vs 2023 · Mayor crecimiento en beauty & personal care</p>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="label">Tamaño 2024</div><div class="value">S/ 345M</div><div class="note">+38.3% acumulado vs 2019</div></div>
+    <div class="stat-card"><div class="label">Premium sun protection</div><div class="value">+163%</div><div class="note">De S/ 29M a S/ 76M (2019-24)</div></div>
+    <div class="stat-card"><div class="label">Concentración premium</div><div class="value">97.9%</div><div class="note">La Roche-Posay 63.3% + ISDIN 34.6%</div></div>
+    <div class="stat-card"><div class="label">Proyección 2029</div><div class="value">S/ 508M</div><div class="note">CAGR 2024-29: +8% corriente</div></div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--accent-light);color:var(--accent);">A</span> Tendencias de consumo</div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 1</div>
+      <h4>De estacional a diario: protección solar como rutina</h4>
+      <p>Los consumidores integran protección solar como parte de su rutina diaria de skincare, no solo para uso de playa o verano. Esto impulsó el mayor crecimiento en beauty & personal care (+9.3%).</p>
+      <div class="evidence">Euromonitor, Sun Care in Peru, 2024 Developments</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 2</div>
+      <h4>Explosión del segmento premium (+21.3% CAGR)</h4>
+      <p>Premium Sun Protection creció con CAGR de +21.3% (2019-24), impulsado por inversión promocional en redes sociales y asesoría experta en punto de venta. El mass creció solo +3.9% CAGR en el mismo periodo.</p>
+      <div class="evidence">Euromonitor, Sun Care in Peru, Tables 2 y 5</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 3</div>
+      <h4>Adultos adoptan protectores de bebé</h4>
+      <p>Tendencia creciente de adultos que usan productos infantiles SPF50+ para protección propia, porque ofrecen mayor SPF y funcionan como estrategia de ahorro familiar.</p>
+      <div class="evidence">Euromonitor, Sun Care in Peru, 2024 Developments</div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--success-light);color:var(--success);">B</span> Factores económicos</div>
+    <div class="text-block"><strong>Caída COVID y recuperación:</strong> Cayó de S/ 249M (2019) a S/ 195M (2020, -21.6%). El nivel pre-COVID solo se superó en 2023 (S/ 316M). Clima frío prolongado en 2024 + recesión moderaron crecimiento, pero la recuperación del segundo semestre reactivó ventas. <span class="ref">(Euromonitor, Sun Care Table 1 & 2024 Developments)</span></div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--warning-light);color:var(--warning);">D</span> Innovación tecnológica</div>
+    <div class="text-block"><strong>Productos 2024:</strong> La Roche-Posay lanzó Anthelios UVMune 400 con filtro Mexoryl + versión Dermo-Pediatric. ISDIN introdujo Fusion Water Pediatrics y Fusion Fluid Mineral Pediatrics. <strong>Cross-category:</strong> Euromonitor proyecta productos que combinen protector solar + sérum anti-arrugas + base de maquillaje. <strong>Canal:</strong> Mifarma transformó locales en "Mifarma Beauty" con Centros Dermocosméticos dedicados. <span class="ref">(Euromonitor, Sun Care Prospects & 2024 Developments)</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--purple-light);color:var(--purple);">P</span> Patrones de comportamiento</div>
+    <div class="pattern-grid">
+      <div class="pattern-card" style="border-left-color: var(--teal);">
+        <div class="segment" style="color:var(--teal);">Consumidores informados · transversal NSE</div>
+        <div class="behavior">Incorporan protección solar como producto diario de skincare</div>
+        <div class="reason">La creciente conciencia sobre daño UV ha convertido al sun care de estacional a cotidiano, generando el mayor crecimiento en BPC (+9.3%).</div>
+        <div class="sources">Euromonitor Sun Care 2024 Developments</div>
+      </div>
+      <div class="pattern-card" style="border-left-color: var(--teal);">
+        <div class="segment" style="color:var(--teal);">NSE A/B · premium sun care</div>
+        <div class="behavior">Confían en marcas con credibilidad dermatológica (LRP 63.3%, ISDIN 34.6%)</div>
+        <div class="reason">Buscan productos recomendados por dermatólogos con respaldo científico, dispuestos a pagar premium por esa validación.</div>
+        <div class="sources">Euromonitor Sun Care Table 5; Premium BPC 2024</div>
+      </div>
+      <div class="pattern-card" style="border-left-color: var(--teal);">
+        <div class="segment" style="color:var(--teal);">Familias · estrategia de ahorro</div>
+        <div class="behavior">Usan un solo protector infantil SPF50+ para toda la familia</div>
+        <div class="reason">Perciben que la protección infantil es la más alta y segura, y reduce el número de productos a comprar.</div>
+        <div class="sources">Euromonitor Sun Care 2024 Developments</div>
+      </div>
+      <div class="pattern-card" style="border-left-color: var(--teal);">
+        <div class="segment" style="color:var(--teal);">NSE C/D · venta directa</div>
+        <div class="behavior">Compran sun care masivo vía consultoras de belleza (Yanbal Total Block 27.6%)</div>
+        <div class="reason">Red de consultoras ofrece asesoría personalizada y acceso en zonas donde el retail formal es limitado.</div>
+        <div class="sources">Euromonitor Sun Care Table 3 & 2024 Developments</div>
+      </div>
+      <div class="pattern-card" style="border-left-color: var(--teal);">
+        <div class="segment" style="color:var(--teal);">Urbanos Lima · estilo de vida ocupado</div>
+        <div class="behavior">Prefieren sun care de fácil y rápida aplicación</div>
+        <div class="reason">Alta congestión vehicular y falta de transporte público eficiente hacen que los horarios sean ajustados, priorizando conveniencia.</div>
+        <div class="sources">Euromonitor Sun Care Prospects</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--teal-light);color:var(--teal);">F</span> Factores de elección</div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">1</span><span class="factor-name">Recomendación dermatológica</span><span class="factor-level level-decisiva">Decisiva</span></div><div class="factor-evidence">ISDIN creció de 13.1% a 34.6% del premium (2021-24), distribuida solo en farmacias y clínicas. La Roche-Posay mantiene 63.3% con campañas extensivas de educación solar. <span class="ref">(Euromonitor Table 5; Sun Care Prospects)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> Los dermatólogos prescriben protección solar diaria al tratar acné o manchas, canalizando la compra hacia marca específica y farmacia, creando lealtad clínica.</div></div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">2</span><span class="factor-name">Canal de distribución (accesibilidad + asesoría)</span><span class="factor-level level-alta">Alta</span></div><div class="factor-evidence">Venta directa lidera. Farmacias fueron el canal más dinámico en 2024, con Mifarma transformando locales en Centros Dermocosméticos. <span class="ref">(Euromonitor Sun Care 2024)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> El consumidor prioriza canales con orientación personalizada. La asesoría presencial supera la comparación online de precios.</div></div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">3</span><span class="factor-name">Marca / Confianza de marca</span><span class="factor-level level-alta">Alta</span></div><div class="factor-evidence">Unique SA lidera (27.6%) por reconocimiento histórico. Beiersdorf subió de 7.3% a 18.7% (2020-24), el mayor crecimiento absoluto. <span class="ref">(Euromonitor Table 3)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> La confianza en que el producto realmente protege es determinante. Las marcas con trayectoria o respaldo institucional la generan naturalmente.</div></div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">4</span><span class="factor-name">Nivel de SPF / Eficacia percibida</span><span class="factor-level level-media-alta">Media-alta</span></div><div class="factor-evidence">Adultos usan protectores infantiles (SPF50+), demostrando que el nivel de SPF es factor decisivo de compra. Premium ofrece SPF50+ como estándar. <span class="ref">(Euromonitor Sun Care 2024)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> Un SPF más alto se percibe como "mejor protección". El número actúa como heurístico de eficacia que simplifica la decisión de compra.</div></div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">5</span><span class="factor-name">Precio</span><span class="factor-level level-media">Media</span></div><div class="factor-evidence">Premium creció +19.2% en 2024 vs +7.6% del mass pese a recesión. En mass, Yanbal lidera por accesibilidad. <span class="ref">(Euromonitor Table 2)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> En mass, el precio es relevante. En premium, es evaluado en relación a recomendación médica — funciona como señal de calidad, no como barrera.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== DERMOCOSMÉTICA ===================== -->
+<div id="dermo" class="category-section">
+<div class="container">
+  <h2 class="section-title">Categoría 3: Dermocosmética</h2>
+  <p class="section-subtitle">Dermatologicals OTC: PEN 231.8M (2025) · Premium dermocosmético en crecimiento acelerado</p>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="label">Dermatologicals OTC</div><div class="value">S/ 232M</div><div class="note">CAGR 2020-25: -3.4% (decreciendo)</div></div>
+    <div class="stat-card"><div class="label">Hair loss treatments</div><div class="value">+12.5%</div><div class="note">Subcategoría más dinámica 2025</div></div>
+    <div class="stat-card"><div class="label">Líder OTC</div><div class="value">Medifarma</div><div class="note">13.2% share · Isodine, Dr Zaidman, Quitoso</div></div>
+    <div class="stat-card"><div class="label">Crecimiento dermocosméticos</div><div class="value">+100%</div><div class="note">vs años anteriores · COPECOH 2024</div></div>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Doble amenaza para OTC tradicional:</strong> Euromonitor identifica que tanto la migración a tratamientos Rx como el avance de dermocosméticos premium están erosionando la relevancia de OTC dermatologicals tradicionales. Los retailers Aruma y Mifarma ya están expandiendo portafolios dermocosméticos y desplazando la visibilidad de OTC genéricos.
+  </div>
+
+  <div class="subsection" style="margin-top:32px;">
+    <div class="subsection-title"><span class="icon" style="background:var(--accent-light);color:var(--accent);">A</span> Tendencias de consumo</div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 1</div>
+      <h4>Sinergia beauty + salud genera efecto halo en dermatologicals</h4>
+      <p>La narrativa de bienestar integral, salud de piel y prevención en beauty & personal care ha generado un efecto halo positivo sobre OTC dermatologicals. Los consumidores integran soluciones terapéuticas en rutinas de cuidado personal, ampliando la base de consumidores.</p>
+      <div class="evidence">Euromonitor, Dermatologicals in Peru, 2025 Developments</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 2</div>
+      <h4>Hair loss treatments: categoría emergente liderada por jóvenes</h4>
+      <p>Creció +12.5% en 2025, impulsada por aumento de casos entre jóvenes adultos y mayor disposición a invertir. Vikingo Minoxidil (KS Farma) domina con 54.7% de share. El producto exige uso indefinido, generando compra repetida estructural.</p>
+      <div class="evidence">Euromonitor, Dermatologicals Tables 2 y 5</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-number">Tendencia 3</div>
+      <h4>OTC tradicional pierde terreno ante dermocosmética y Rx</h4>
+      <p>Dermocosméticos ganan terreno con ofertas especializadas, ingredientes activos y diferenciación. OTC pierde relevancia por formatos genéricos y baja innovación. Simultáneamente, más tratamientos migran a prescripción (Rx), reduciendo la comunicación directa marca-consumidor.</p>
+      <div class="evidence">Euromonitor, Dermatologicals Prospects and Opportunities</div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--success-light);color:var(--success);">B</span> Factores económicos</div>
+    <div class="text-block"><strong>Mercado en contracción:</strong> De PEN 292.5M (2021) a PEN 231.8M (2025). La caída de -16.0% acumulado se explica principalmente por el colapso de Topical Germicidals/Antiseptics (-41.7% acumulado, efecto post-pandemia). El crecimiento de 2025 (+1.4%) se explica por incrementos de precio unitario, no por volumen. <strong>Proyección conservadora:</strong> CAGR 2025-30 de solo +0.5% constante. <span class="ref">(Euromonitor, Dermatologicals Tables 1, 2 y 7)</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--purple-light);color:var(--purple);">P</span> Patrones de comportamiento</div>
+    <div class="pattern-grid">
+      <div class="pattern-card" style="border-left-color: var(--purple);">
+        <div class="segment" style="color:var(--purple);">Consumidores informados · transversal</div>
+        <div class="behavior">Integran dermocosméticos en rutinas diarias de cuidado personal</div>
+        <div class="reason">La narrativa de bienestar integral ha generado un efecto halo positivo sobre soluciones terapéuticas, ampliando la base más allá del paciente dermatológico.</div>
+        <div class="sources">Euromonitor Dermatologicals 2025; COPECOH 2024</div>
+      </div>
+      <div class="pattern-card" style="border-left-color: var(--purple);">
+        <div class="segment" style="color:var(--purple);">Compradores OTC · transversal NSE</div>
+        <div class="behavior">Compran en farmacias (no online) por validación profesional</div>
+        <div class="reason">Experiencia presencial, acceso inmediato y asesoría del farmacéutico siguen siendo decisivos. E-commerce es modesto pese a su dinamismo.</div>
+        <div class="sources">Euromonitor Dermatologicals 2025 Developments</div>
+      </div>
+      <div class="pattern-card" style="border-left-color: var(--purple);">
+        <div class="segment" style="color:var(--purple);">Jóvenes adultos · hair loss</div>
+        <div class="behavior">Invierten en minoxidil como parte de su rutina de cuidado personal</div>
+        <div class="reason">La categoría creció +12.5% en 2025. Vikingo Minoxidil domina (54.7%) por precio accesible y disponibilidad en farmacias independientes. El uso es indefinido → compra repetida.</div>
+        <div class="sources">Euromonitor Dermatologicals Table 5; 2025 Developments</div>
+      </div>
+      <div class="pattern-card" style="border-left-color: var(--purple);">
+        <div class="segment" style="color:var(--purple);">Padres · nappy rash care</div>
+        <div class="behavior">Eligen marcas farmacéuticas de confianza (Hipoglós, Bepanthen, Desitin)</div>
+        <div class="reason">Subcategoría más grande (PEN 70.1M). Dominada por marcas con trayectoria farmacéutica global (Grünenthal, Bayer, J&J).</div>
+        <div class="sources">Euromonitor Dermatologicals Table 4</div>
+      </div>
+      <div class="pattern-card" style="border-left-color: var(--purple);">
+        <div class="segment" style="color:var(--purple);">Ex-compradores OTC tradicional</div>
+        <div class="behavior">Migran hacia dermocosméticos premium</div>
+        <div class="reason">Dermocosméticos ofrecen formulaciones avanzadas, respaldadas clínicamente, con activos diferenciados y posicionamiento más aspiracional que OTC genérico.</div>
+        <div class="sources">Euromonitor Dermatologicals Prospects</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="subsection">
+    <div class="subsection-title"><span class="icon" style="background:var(--teal-light);color:var(--teal);">F</span> Factores de elección</div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">1</span><span class="factor-name">Disponibilidad en farmacia + asesoría del farmacéutico</span><span class="factor-level level-decisiva">Decisiva</span></div><div class="factor-evidence">Farmacias dominan distribución. Medifarma lidera (13.2%) por presencia en farmacias independientes y cadenas. E-commerce gana terreno pero es modesto. <span class="ref">(Euromonitor Dermatologicals 2025)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> El farmacéutico actúa como prescriptor informal clave — recomienda marcas basándose en condición del paciente, disponibilidad inmediata y margen comercial.</div></div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">2</span><span class="factor-name">Marca / Confianza institucional del laboratorio</span><span class="factor-level level-alta">Alta</span></div><div class="factor-evidence">Medifarma mantiene liderazgo (13.2%) pese a crisis institucional, por confianza acumulada de Isodine (8.9%), Dr Zaidman (2.5%), Quitoso (1.9%). <span class="ref">(Euromonitor Dermatologicals 2025)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> La marca del laboratorio (Bayer, J&J, Grünenthal, Medifarma) funciona como garantía institucional de seguridad y eficacia, superior a publicidad.</div></div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">3</span><span class="factor-name">Eficacia clínica / Ingredientes activos</span><span class="factor-level level-alta">Alta</span></div><div class="factor-evidence">Dermocosméticos ganan terreno por resultados visibles y activos diferenciados. OTC pierde por formatos genéricos y baja innovación. <span class="ref">(Euromonitor Dermatologicals Prospects)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> El consumidor evolucionó de "alivio genérico" a "solución específica con evidencia." Eficacia demostrable genera adherencia y compra repetida (ej. minoxidil).</div></div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">4</span><span class="factor-name">Precio / Accesibilidad</span><span class="factor-level level-alta">Alta</span></div><div class="factor-evidence">KS Farma fue la empresa más dinámica en 2025 por precios accesibles. Genéricos representan 14.5% del mercado. <span class="ref">(Euromonitor Tables 3, 4)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> Muchos dermatologicals son de compra recurrente. La accesibilidad de precio determina adherencia al tratamiento a largo plazo.</div></div>
+    <div class="factor-item"><div class="factor-header"><span class="factor-rank">5</span><span class="factor-name">Recomendación médica (dermatólogo)</span><span class="factor-level level-media-alta">Media-alta</span></div><div class="factor-evidence">La tendencia Rx incrementa dependencia en prescripción. Las marcas deben fortalecer relaciones B2B con dermatólogos y farmacias. <span class="ref">(Euromonitor Dermatologicals Prospects)</span></div><div class="factor-mechanism"><strong>Mecanismo:</strong> A medida que más tratamientos migran a Rx, el dermatólogo se convierte en gatekeeper. Las marcas sin relaciones médicas perderán visibilidad.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== BIBLIOGRAFÍA ===================== -->
+<div id="biblio" class="category-section">
+<div class="container">
+  <h2 class="section-title">Bibliografía completa</h2>
+  <p class="section-subtitle">Formato APA 7 · Todas las fuentes citadas en el análisis</p>
+
+  <div class="bib-section">
+    <h3>Fuentes Euromonitor International (Mayo 2025)</h3>
+    <ol>
+      <li>Euromonitor International. (2025). <em>Skin Care in Peru — Passport</em>. Mayo 2025. [Tables 1-11, Key Data Findings, 2024 Developments, Prospects and Opportunities].</li>
+      <li>Euromonitor International. (2025). <em>Sun Care in Peru — Passport</em>. Mayo 2025. [Tables 1-7, Key Data Findings, 2024 Developments, Prospects and Opportunities].</li>
+      <li>Euromonitor International. (2025). <em>Premium Beauty and Personal Care in Peru — Passport</em>. Mayo 2025. [Tables 1-6, Key Data Findings, 2024 Developments, Prospects].</li>
+      <li>Euromonitor International. (2025). <em>Dermatologicals in Peru — Passport</em>. Mayo 2025. [Tables 1-7, Key Data Findings, 2025 Developments, Prospects].</li>
+      <li>Euromonitor International. (2025). <em>Consumer Health in Peru — Passport</em>. Mayo 2025. [Tables 1-10, OTC Registration and Classification].</li>
+      <li>Euromonitor International. (Abril 2025). <em>Market Sizes — Passport Stats</em>. [Archivo XLS].</li>
+      <li>Euromonitor International. (Abril 2025). <em>Company Shares — Passport Stats</em>. [Archivo XLS].</li>
+      <li>Euromonitor International. (Abril 2025). <em>Brand Share — Passport Stats</em>. [Archivo XLS].</li>
+      <li>Euromonitor International. (Abril 2025). <em>Premium vs Mass — Passport Stats</em>. [Archivo XLS].</li>
+      <li>Euromonitor International. (Abril 2025). <em>Retail Channels — Passport Stats</em>. [Archivo XLS].</li>
+    </ol>
+  </div>
+
+  <div class="bib-section" style="margin-top:16px;">
+    <h3>Fuentes institucionales y gremiales</h3>
+    <ol start="11">
+      <li>Gremio COPECOH, Cámara de Comercio de Lima (CCL). (Febrero 2024). <em>Estudio de Inteligencia Comercial del Mercado de Cosmética e Higiene Personal — Resultado Anual 2023 y Proyecciones al 2025</em>. Recuperado de https://lacamara.pe</li>
+      <li>Gremio COPECOH, Cámara de Comercio de Lima (CCL). (Septiembre 2024). <em>Estudio de Inteligencia Comercial — Primer Semestre 2024</em>. Citado en Infobae Perú, 20 sept 2024. https://www.infobae.com/peru/2024/09/20/cuanto-invierte-un-peruano-en-productos-de-cosmeticos-e-higiene-personal/</li>
+      <li>ICEX España Exportación e Inversiones. (Noviembre 2024). <em>El Mercado de Cosmética e Higiene Personal en Perú 2024 — Resumen Ejecutivo</em>. https://www.icex.es</li>
+      <li>El Comercio Perú. (30 mayo 2024). Mercado del sector cosméticos e higiene creció 6% y facturó S/ 2,133 millones en primer trimestre de 2024. https://elcomercio.pe</li>
+    </ol>
+  </div>
+
+  <div class="bib-section" style="margin-top:16px;">
+    <h3>Fuentes regulatorias</h3>
+    <ol start="15">
+      <li>DIGEMID, Ministerio de Salud del Perú. (Enero 2024). <em>Evite comprar protectores solares expuestos al sol</em>. https://www.digemid.minsa.gob.pe/webDigemid/notas/2024/</li>
+      <li>DIGEMID. (2024). <em>Alerta DIGEMID N° 65-2024: Cosméticos sin NSO en páginas web</em>. https://www.digemid.minsa.gob.pe/webDigemid/alertas-modificaciones/2024/</li>
+      <li>DIGEMID. (2024). <em>Resolución Ministerial N° 100-2024-MINSA</em>: Modificación de Directiva Administrativa para Certificación de BPM.</li>
+      <li>Comunidad Andina. (Junio 2025). <em>Decisión N° 944</em>: Modifica la Decisión N° 833 sobre Armonización de Legislaciones en materia de Productos Cosméticos. Gaceta Oficial del Acuerdo de Cartagena. Citada en DIGEMID CENADIM. https://bvcenadim.digemid.minsa.gob.pe</li>
+    </ol>
+  </div>
+
+  <div class="bib-section" style="margin-top:16px;">
+    <h3>Fuente de propuesta del producto</h3>
+    <ol start="19">
+      <li>Chumpitaz Delgado, G., et al. (2026). <em>DERMAQ™ Daily Barrier System by Medifarma S.A. — Informe Final Estratégico</em>. ESAN. [No utilizado como fuente de datos de mercado; solo como contexto del producto propuesto].</li>
+    </ol>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="container">
+    <p>Análisis contextual para posicionamiento estratégico DERMAQ™ · Medifarma S.A. · Abril 2026</p>
+    <p style="margin-top:4px;">Datos Euromonitor International (Mayo 2025) · COPECOH-CCL (2024) · ICEX (2024) · DIGEMID</p>
+  </div>
+</footer>
+
+<script>
+function showCat(id, btn) {
+  document.querySelectorAll('.category-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav.category-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: document.querySelector('nav.category-nav').offsetTop, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
